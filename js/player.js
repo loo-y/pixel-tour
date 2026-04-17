@@ -1,4 +1,4 @@
-import { DEFAULT_PLAYER_POSITION, loadImage } from './utils.js';
+import { clamp, DEFAULT_PLAYER_POSITION, WORLD_BOUNDS, loadImage } from './utils.js';
 
 const FRAME_MAP = {
   down: ['0024', '0051'],
@@ -9,11 +9,15 @@ const FRAME_MAP = {
 
 export class Player {
   constructor(startPosition) {
-    this.position = { ...(startPosition ?? DEFAULT_PLAYER_POSITION) };
+    const initial = startPosition ?? DEFAULT_PLAYER_POSITION;
+    this.position = {
+      x: clamp(initial.x, 30, WORLD_BOUNDS.width - 30),
+      y: clamp(initial.y, 30, WORLD_BOUNDS.height - 30),
+    };
     this.input = { x: 0, y: 0 };
     this.target = null;
     this.direction = 'down';
-    this.speed = 126;
+    this.speed = 180;
     this.isMoving = false;
     this.step = 0;
     this.celebrationTimer = 0;
@@ -35,7 +39,10 @@ export class Player {
   }
 
   setTarget(position) {
-    this.target = { ...position };
+    this.target = {
+      x: clamp(position.x, 30, WORLD_BOUNDS.width - 30),
+      y: clamp(position.y, 30, WORLD_BOUNDS.height - 30),
+    };
   }
 
   celebrate() {
@@ -63,8 +70,8 @@ export class Player {
     if (this.isMoving) {
       velocity.x /= magnitude;
       velocity.y /= magnitude;
-      this.position.x += velocity.x * this.speed * dt;
-      this.position.y += velocity.y * this.speed * dt;
+      this.position.x = clamp(this.position.x + velocity.x * this.speed * dt, 30, WORLD_BOUNDS.width - 30);
+      this.position.y = clamp(this.position.y + velocity.y * this.speed * dt, 30, WORLD_BOUNDS.height - 30);
 
       if (Math.abs(velocity.x) > Math.abs(velocity.y)) {
         this.direction = velocity.x > 0 ? 'right' : 'left';

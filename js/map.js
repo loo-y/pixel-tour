@@ -1,28 +1,71 @@
-import { clamp, DEFAULT_PLAYER_POSITION, WORLD_BOUNDS, loadImage } from './utils.js';
+import {
+  clamp,
+  DEFAULT_PLAYER_POSITION,
+  DISTRICT_GAP,
+  DISTRICT_GRID,
+  DISTRICT_SIZE,
+  WORLD_BOUNDS,
+  WORLD_MARGIN,
+  loadImage,
+} from './utils.js';
 
-const BACKGROUND_SRC = './kenney_rpg-urban-pack/Sample.png';
+const DISTRICT_IMAGE_NAMES = [
+  'civic-square',
+  'market-corner',
+  'neon-lane',
+  'corner-stop',
+  'crosswalk-run',
+  'garage-block',
+  'metro-facade',
+  'arcade-roof',
+  'market-corner',
+  'civic-square',
+  'neon-lane',
+  'corner-stop',
+];
+
+function createDistrictLayout() {
+  const layout = [];
+  let imageIndex = 0;
+  for (let row = 0; row < DISTRICT_GRID.rows; row += 1) {
+    for (let col = 0; col < DISTRICT_GRID.columns; col += 1) {
+      layout.push({
+        id: `district-${row}-${col}`,
+        x: WORLD_MARGIN.x + col * (DISTRICT_SIZE.width + DISTRICT_GAP),
+        y: WORLD_MARGIN.y + row * (DISTRICT_SIZE.height + DISTRICT_GAP),
+        imageName: DISTRICT_IMAGE_NAMES[imageIndex % DISTRICT_IMAGE_NAMES.length],
+      });
+      imageIndex += 1;
+    }
+  }
+  return layout;
+}
 
 export class MapController {
   constructor(scene) {
     this.scene = scene;
     this.width = scene.clientWidth || 1280;
     this.height = scene.clientHeight || 720;
-    this.zoom = 2;
+    this.zoom = 1.4;
     this.camera = { ...DEFAULT_PLAYER_POSITION };
-    this.background = null;
     this.mode = 'kenney';
+    this.districtLayout = createDistrictLayout();
+    this.districtImages = new Map();
   }
 
   async init(startPosition) {
     this.resize();
-    this.background = await loadImage(BACKGROUND_SRC);
+    const uniqueNames = [...new Set(this.districtLayout.map((district) => district.imageName))];
+    await Promise.all(uniqueNames.map(async (name) => {
+      this.districtImages.set(name, await loadImage(`./assets/images/kenney/${name}.png`));
+    }));
     this.zoom = this.computeInitialZoom();
     this.syncCenter(startPosition ?? DEFAULT_PLAYER_POSITION);
     window.addEventListener('resize', () => this.resize());
 
     return {
       mode: 'kenney',
-      reason: '已切换为 Kenney RPG Urban Pack 城市地图风格，当前分支使用素材包场景重制，并支持无限平铺巡游。',
+      reason: '已切换为 Kenney RPG Urban Pack 大地图版本：多街区拼接、道路分隔、更大的可探索范围。',
     };
   }
 
@@ -30,22 +73,24 @@ export class MapController {
     const rect = this.scene.getBoundingClientRect();
     this.width = rect.width || this.width;
     this.height = rect.height || this.height;
-    this.zoom = clamp(this.zoom || this.computeInitialZoom(), 1.25, 2.6);
+    this.zoom = clamp(this.zoom || this.computeInitialZoom(), 0.72, 2.2);
   }
 
   computeInitialZoom() {
-    const fit = Math.max(this.width / WORLD_BOUNDS.width, this.height / WORLD_BOUNDS.height);
-    return clamp(fit * 1.55, 1.35, 2.3);
+    return clamp(Math.min(this.width / 1240, this.height / 760), 0.8, 1.45);
   }
 
   adjustZoom(delta) {
-    this.zoom = clamp(this.zoom + delta, 1.2, 2.8);
+    this.zoom = clamp(this.zoom + delta, 0.65, 2.2);
+    this.syncCenter(this.camera);
   }
 
   syncCenter(position) {
+    const halfWorldWidth = this.width / (2 * this.zoom);
+    const halfWorldHeight = this.height / (2 * this.zoom);
     this.camera = {
-      x: position.x,
-      y: position.y,
+      x: clamp(position.x, halfWorldWidth, WORLD_BOUNDS.width - halfWorldWidth),
+      y: clamp(position.y, halfWorldHeight, WORLD_BOUNDS.height - halfWorldHeight),
     };
   }
 
@@ -55,61 +100,127 @@ export class MapController {
     return {
       x,
       y,
-      visible: x >= -140 && x <= this.width + 140 && y >= -140 && y <= this.height + 140,
+      visible: x >= -180 && x <= this.width + 180 && y >= -180 && y <= this.height + 180,
     };
   }
 
   screenToWorld(point) {
     return {
-      x: (point.x - this.width / 2) / this.zoom + this.camera.x,
-      y: (point.y - this.height / 2) / this.zoom + this.camera.y,
+      x: clamp((point.x - this.width / 2) / this.zoom + this.camera.x, 0, WORLD_BOUNDS.width),
+      y: clamp((point.y - this.height / 2) / this.zoom + this.camera.y, 0, WORLD_BOUNDS.height),
     };
   }
 
   drawBackground(ctx, timeSeconds, progressRatio) {
     ctx.clearRect(0, 0, this.width, this.height);
 
-    const bg = ctx.createLinearGradient(0, 0, this.width, this.height);
-    bg.addColorStop(0, '#3b9dd9');
-    bg.addColorStop(0.55, '#6bb3e1');
-    bg.addColorStop(1, '#8bc6ea');
-    ctx.fillStyle = bg;
+    const sky = ctx.createLinearGradient(0, 0, this.width, this.height);
+    sky.addColorStop(0, '#52a6dd');
+    sky.addColorStop(0.4, '#7ebfe7');
+    sky.addColorStop(1, '#b9dff3');
+    ctx.fillStyle = sky;
     ctx.fillRect(0, 0, this.width, this.height);
 
-    if (this.background) {
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      const tileWidth = WORLD_BOUNDS.width * this.zoom;
-      const tileHeight = WORLD_BOUNDS.height * this.zoom;
-      const rangeX = Math.ceil(this.width / tileWidth / 2) + 2;
-      const rangeY = Math.ceil(this.height / tileHeight / 2) + 2;
-      const centerTileX = Math.floor(this.camera.x / WORLD_BOUNDS.width);
-      const centerTileY = Math.floor(this.camera.y / WORLD_BOUNDS.height);
-
-      for (let tileY = centerTileY - rangeY; tileY <= centerTileY + rangeY; tileY += 1) {
-        for (let tileX = centerTileX - rangeX; tileX <= centerTileX + rangeX; tileX += 1) {
-          const topLeft = this.project({
-            x: tileX * WORLD_BOUNDS.width,
-            y: tileY * WORLD_BOUNDS.height,
-          });
-          ctx.drawImage(this.background, topLeft.x, topLeft.y, tileWidth, tileHeight);
-        }
-      }
-      ctx.restore();
-    }
-
-    this.drawAtmosphere(ctx, timeSeconds);
+    this.drawRoadBed(ctx);
+    this.drawDistricts(ctx);
+    this.drawRoadDetails(ctx, timeSeconds);
     this.drawFrame(ctx, progressRatio);
   }
 
-  drawAtmosphere(ctx, timeSeconds) {
+  drawRoadBed(ctx) {
+    const topLeft = this.project({ x: 0, y: 0 });
+    const bottomRight = this.project({ x: WORLD_BOUNDS.width, y: WORLD_BOUNDS.height });
     ctx.save();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-    const drift = (timeSeconds * 12) % (this.width + 160);
-    ctx.fillRect(this.width - drift - 120, 38, 110, 10);
-    ctx.fillRect(this.width - drift - 72, 46, 64, 8);
-    ctx.fillRect(60 + drift * 0.35, 72, 84, 8);
-    ctx.fillRect(92 + drift * 0.35, 80, 46, 8);
+    ctx.fillStyle = '#7b789b';
+    ctx.fillRect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
+
+    ctx.strokeStyle = '#d7d2ee';
+    ctx.lineWidth = 10 * this.zoom;
+    for (let row = 0; row <= DISTRICT_GRID.rows; row += 1) {
+      const y = WORLD_MARGIN.y - DISTRICT_GAP / 2 + row * (DISTRICT_SIZE.height + DISTRICT_GAP);
+      const p1 = this.project({ x: WORLD_MARGIN.x - DISTRICT_GAP / 2, y });
+      const p2 = this.project({ x: WORLD_BOUNDS.width - WORLD_MARGIN.x + DISTRICT_GAP / 2, y });
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+
+    for (let col = 0; col <= DISTRICT_GRID.columns; col += 1) {
+      const x = WORLD_MARGIN.x - DISTRICT_GAP / 2 + col * (DISTRICT_SIZE.width + DISTRICT_GAP);
+      const p1 = this.project({ x, y: WORLD_MARGIN.y - DISTRICT_GAP / 2 });
+      const p2 = this.project({ x, y: WORLD_BOUNDS.height - WORLD_MARGIN.y + DISTRICT_GAP / 2 });
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  drawDistricts(ctx) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    for (const district of this.districtLayout) {
+      const image = this.districtImages.get(district.imageName);
+      if (!image) continue;
+      const topLeft = this.project({ x: district.x, y: district.y });
+      const width = DISTRICT_SIZE.width * this.zoom;
+      const height = DISTRICT_SIZE.height * this.zoom;
+
+      ctx.fillStyle = 'rgba(66, 58, 108, 0.18)';
+      ctx.fillRect(topLeft.x + 14 * this.zoom, topLeft.y + 18 * this.zoom, width, height);
+      ctx.fillStyle = '#f5ead8';
+      ctx.fillRect(topLeft.x - 12 * this.zoom, topLeft.y - 12 * this.zoom, width + 24 * this.zoom, height + 24 * this.zoom);
+      ctx.strokeStyle = '#9f93d1';
+      ctx.lineWidth = 8 * this.zoom;
+      ctx.strokeRect(topLeft.x - 12 * this.zoom, topLeft.y - 12 * this.zoom, width + 24 * this.zoom, height + 24 * this.zoom);
+      ctx.drawImage(image, topLeft.x, topLeft.y, width, height);
+    }
+    ctx.restore();
+  }
+
+  drawRoadDetails(ctx, timeSeconds) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(235, 233, 248, 0.7)';
+    ctx.lineWidth = 4 * this.zoom;
+    ctx.setLineDash([22 * this.zoom, 18 * this.zoom]);
+    const drift = (timeSeconds * 28 * this.zoom) % (40 * this.zoom);
+    ctx.lineDashOffset = -drift;
+
+    for (let row = 0; row < DISTRICT_GRID.rows; row += 1) {
+      const y = WORLD_MARGIN.y + DISTRICT_SIZE.height + row * (DISTRICT_SIZE.height + DISTRICT_GAP) - DISTRICT_GAP / 2;
+      const p1 = this.project({ x: WORLD_MARGIN.x - DISTRICT_GAP / 2, y });
+      const p2 = this.project({ x: WORLD_BOUNDS.width - WORLD_MARGIN.x + DISTRICT_GAP / 2, y });
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+
+    for (let col = 0; col < DISTRICT_GRID.columns; col += 1) {
+      const x = WORLD_MARGIN.x + DISTRICT_SIZE.width + col * (DISTRICT_SIZE.width + DISTRICT_GAP) - DISTRICT_GAP / 2;
+      const p1 = this.project({ x, y: WORLD_MARGIN.y - DISTRICT_GAP / 2 });
+      const p2 = this.project({ x, y: WORLD_BOUNDS.height - WORLD_MARGIN.y + DISTRICT_GAP / 2 });
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+    const cloudDrift = (timeSeconds * 8) % (WORLD_BOUNDS.width + 700);
+    const clouds = [
+      { x: WORLD_MARGIN.x + 180 + cloudDrift * 0.5, y: 72, w: 120 },
+      { x: WORLD_MARGIN.x + 980 + cloudDrift * 0.22, y: 120, w: 88 },
+      { x: WORLD_MARGIN.x + 2450 - cloudDrift * 0.34, y: 88, w: 110 },
+    ];
+    clouds.forEach((cloud) => {
+      const projected = this.project({ x: cloud.x % WORLD_BOUNDS.width, y: cloud.y });
+      ctx.fillRect(projected.x, projected.y, cloud.w, 12);
+      ctx.fillRect(projected.x + 18, projected.y + 10, cloud.w * 0.55, 10);
+    });
     ctx.restore();
   }
 
@@ -126,9 +237,9 @@ export class MapController {
     ctx.strokeRect(10, 10, this.width - 20, this.height - 20);
 
     ctx.fillStyle = 'rgba(68, 47, 87, 0.84)';
-    ctx.fillRect(28, this.height - 34, 180, 10);
+    ctx.fillRect(28, this.height - 34, 220, 10);
     ctx.fillStyle = '#f3a34d';
-    ctx.fillRect(28, this.height - 34, 180 * progressRatio, 10);
+    ctx.fillRect(28, this.height - 34, 220 * progressRatio, 10);
     ctx.restore();
   }
 }

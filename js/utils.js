@@ -1,11 +1,26 @@
 export const STORAGE_KEY = 'pixel-tour-kenney-state-v1';
 
-export const WORLD_BOUNDS = {
-  width: 918,
-  height: 515,
+export const DISTRICT_SIZE = {
+  width: 800,
+  height: 520,
 };
 
-export const DEFAULT_PLAYER_POSITION = { x: 460, y: 260 };
+export const DISTRICT_GAP = 180;
+export const WORLD_MARGIN = {
+  x: 160,
+  y: 160,
+};
+export const DISTRICT_GRID = {
+  columns: 4,
+  rows: 3,
+};
+
+export const WORLD_BOUNDS = {
+  width: WORLD_MARGIN.x * 2 + DISTRICT_GRID.columns * DISTRICT_SIZE.width + (DISTRICT_GRID.columns - 1) * DISTRICT_GAP,
+  height: WORLD_MARGIN.y * 2 + DISTRICT_GRID.rows * DISTRICT_SIZE.height + (DISTRICT_GRID.rows - 1) * DISTRICT_GAP,
+};
+
+export const DEFAULT_PLAYER_POSITION = { x: 460, y: 330 };
 
 export function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -17,18 +32,6 @@ export function lerp(start, end, amount) {
 
 export function distanceBetweenPoints(a, b) {
   return Math.hypot((b.x ?? 0) - (a.x ?? 0), (b.y ?? 0) - (a.y ?? 0));
-}
-
-export function wrapDelta(value, size) {
-  return value - Math.round(value / size) * size;
-}
-
-export function getNearestRepeatedPosition(point, reference) {
-  return {
-    ...point,
-    x: point.x + Math.round(((reference?.x ?? point.x) - point.x) / WORLD_BOUNDS.width) * WORLD_BOUNDS.width,
-    y: point.y + Math.round(((reference?.y ?? point.y) - point.y) / WORLD_BOUNDS.height) * WORLD_BOUNDS.height,
-  };
 }
 
 export function formatPrice(value) {

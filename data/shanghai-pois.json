@@ -1,138 +1,302 @@
 [
   {
-    "id": "civic-square",
-    "slug": "civic-square",
-    "name": "市政广场像素漫游路线",
-    "shortName": "市政广场",
-    "x": 300,
-    "y": 148,
+    "id": "civic-north",
+    "slug": "civic-north",
+    "name": "北区市政广场漫游",
+    "shortName": "北区广场",
+    "x": 460,
+    "y": 330,
     "price": 128,
     "rating": 4.8,
-    "discoveryRadius": 56,
+    "discoveryRadius": 92,
     "image": "./assets/images/kenney/civic-square.png",
-    "tags": ["地标", "漫步", "拍照"],
-    "summary": "从红砖门面与宽阔路口开始，快速进入这座像素城市的旅行节奏。",
+    "tags": [
+      "地标",
+      "漫步",
+      "拍照"
+    ],
+    "summary": "从红砖门面与宽阔路口开始，快速进入北区街景的旅行节奏。",
     "description": "适合作为开场路线，包含城市地标打卡点、街角商店与轻松步行建议。",
-    "highlights": ["经典主街视角", "路口构图好拍", "适合第一站解锁"],
-    "productUrl": "./product.html?id=civic-square"
+    "highlights": [
+      "经典主街视角",
+      "路口构图好拍",
+      "适合第一站解锁"
+    ],
+    "productUrl": "./product.html?id=civic-north"
   },
   {
-    "id": "market-corner",
-    "slug": "market-corner",
-    "name": "市场街角热闹补给站",
-    "shortName": "市场街角",
-    "x": 530,
-    "y": 140,
+    "id": "market-east",
+    "slug": "market-east",
+    "name": "东侧市场街角补给线",
+    "shortName": "东侧市场",
+    "x": 1560,
+    "y": 328,
     "price": 108,
     "rating": 4.7,
-    "discoveryRadius": 52,
+    "discoveryRadius": 92,
     "image": "./assets/images/kenney/market-corner.png",
-    "tags": ["街区", "补给", "轻食"],
+    "tags": [
+      "街区",
+      "补给",
+      "轻食"
+    ],
     "summary": "橙色店招和整齐檐口构成了最有游戏感的一段城市商业街。",
     "description": "推荐在这里停留补给，搭配街区探索与沿街任务点最顺路。",
-    "highlights": ["鲜明店铺立面", "步行探索友好", "城市氛围浓"],
-    "productUrl": "./product.html?id=market-corner"
+    "highlights": [
+      "鲜明店铺立面",
+      "步行探索友好",
+      "城市氛围浓"
+    ],
+    "productUrl": "./product.html?id=market-east"
   },
   {
-    "id": "crosswalk-run",
-    "slug": "crosswalk-run",
-    "name": "中央斑马线冲刺挑战",
-    "shortName": "中央路口",
-    "x": 365,
-    "y": 252,
-    "price": 88,
-    "rating": 4.6,
-    "discoveryRadius": 58,
-    "image": "./assets/images/kenney/crosswalk-run.png",
-    "tags": ["互动", "主线", "节奏"],
-    "summary": "在车流和行人之间穿梭，是最像 2D RPG 主线任务的一段城市横切。",
-    "description": "适合用来展示移动手感、摄像机跟随和 POI 发现节奏。",
-    "highlights": ["主街十字路口", "角色移动反馈强", "游戏感最足"],
-    "productUrl": "./product.html?id=crosswalk-run"
-  },
-  {
-    "id": "garage-block",
-    "slug": "garage-block",
-    "name": "车库街区夜色短途线",
-    "shortName": "车库街区",
-    "x": 628,
-    "y": 256,
-    "price": 118,
-    "rating": 4.6,
-    "discoveryRadius": 54,
-    "image": "./assets/images/kenney/garage-block.png",
-    "tags": ["夜色", "街区", "城市感"],
-    "summary": "车位、红绿灯和路肩构成了最具都市像素味道的一块区域。",
-    "description": "适合延伸为夜游或支线路线，能突出素材包的城市交通元素。",
-    "highlights": ["城市道路细节", "霓虹夜游氛围", "适合支线任务"],
-    "productUrl": "./product.html?id=garage-block"
-  },
-  {
-    "id": "arcade-roof",
-    "slug": "arcade-roof",
-    "name": "街机屋顶俯瞰打卡点",
-    "shortName": "街机屋顶",
-    "x": 214,
-    "y": 394,
-    "price": 138,
-    "rating": 4.9,
-    "discoveryRadius": 56,
-    "image": "./assets/images/kenney/arcade-roof.png",
-    "tags": ["屋顶", "俯瞰", "隐藏点"],
-    "summary": "这里像是支线奖励关卡，屋顶线条和街角布置都很有像素冒险味。",
-    "description": "推荐作为隐藏彩蛋点位，适合与探索成就系统结合。",
-    "highlights": ["高点位视角", "彩蛋氛围强", "适合成就系统"],
-    "productUrl": "./product.html?id=arcade-roof"
-  },
-  {
-    "id": "metro-facade",
-    "slug": "metro-facade",
-    "name": "地铁门厅通勤故事线",
-    "shortName": "地铁门厅",
-    "x": 625,
-    "y": 400,
-    "price": 98,
-    "rating": 4.5,
-    "discoveryRadius": 50,
-    "image": "./assets/images/kenney/metro-facade.png",
-    "tags": ["通勤", "建筑", "故事"],
-    "summary": "大门厅和道路连接处最适合放置通勤主题任务与剧情节点。",
-    "description": "可延展为路线叙事或任务交接点，突出城市节奏感。",
-    "highlights": ["门厅建筑立面", "适合剧情交互", "连通主干道"],
-    "productUrl": "./product.html?id=metro-facade"
-  },
-  {
-    "id": "neon-lane",
-    "slug": "neon-lane",
-    "name": "霓虹街巷像素夜巡",
-    "shortName": "霓虹街巷",
-    "x": 788,
-    "y": 175,
+    "id": "neon-north",
+    "slug": "neon-north",
+    "name": "北环霓虹车流夜巡",
+    "shortName": "北环夜巡",
+    "x": 2630,
+    "y": 330,
     "price": 148,
     "rating": 4.7,
-    "discoveryRadius": 52,
+    "discoveryRadius": 92,
     "image": "./assets/images/kenney/neon-lane.png",
-    "tags": ["夜巡", "车流", "氛围"],
+    "tags": [
+      "夜巡",
+      "车流",
+      "氛围"
+    ],
     "summary": "更靠近主干道的一侧能看到最完整的车辆、信号灯与像素街景组合。",
     "description": "适合设计成夜巡任务点，突出城市交通与街灯氛围。",
-    "highlights": ["交通元素丰富", "街灯氛围好", "夜巡主题突出"],
-    "productUrl": "./product.html?id=neon-lane"
+    "highlights": [
+      "交通元素丰富",
+      "街灯氛围好",
+      "夜巡主题突出"
+    ],
+    "productUrl": "./product.html?id=neon-north"
   },
   {
-    "id": "corner-stop",
-    "slug": "corner-stop",
-    "name": "街角站台收官路线",
-    "shortName": "街角站台",
-    "x": 835,
-    "y": 338,
+    "id": "corner-terminal",
+    "slug": "corner-terminal",
+    "name": "北端街角站台收官点",
+    "shortName": "北端站台",
+    "x": 3610,
+    "y": 460,
     "price": 116,
     "rating": 4.6,
-    "discoveryRadius": 54,
+    "discoveryRadius": 92,
     "image": "./assets/images/kenney/corner-stop.png",
-    "tags": ["收官", "站台", "支线"],
+    "tags": [
+      "收官",
+      "站台",
+      "支线"
+    ],
     "summary": "把路线终点放在街角站台，会有一种完成整张地图巡游的满足感。",
     "description": "适合作为最终收官点位，也方便引出下一张地图或下一章内容。",
-    "highlights": ["终点感明确", "适合最终解锁", "可衔接下一章"],
-    "productUrl": "./product.html?id=corner-stop"
+    "highlights": [
+      "终点感明确",
+      "适合最终解锁",
+      "可衔接下一章"
+    ],
+    "productUrl": "./product.html?id=corner-terminal"
+  },
+  {
+    "id": "crosswalk-central",
+    "slug": "crosswalk-central",
+    "name": "中央斑马线冲刺挑战",
+    "shortName": "中央路口",
+    "x": 510,
+    "y": 1110,
+    "price": 88,
+    "rating": 4.6,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/crosswalk-run.png",
+    "tags": [
+      "互动",
+      "主线",
+      "节奏"
+    ],
+    "summary": "在车流和行人之间穿梭，是最像 2D RPG 主线任务的一段城市横切。",
+    "description": "适合用来展示移动手感、摄像机跟随和 POI 发现节奏。",
+    "highlights": [
+      "主街十字路口",
+      "角色移动反馈强",
+      "游戏感最足"
+    ],
+    "productUrl": "./product.html?id=crosswalk-central"
+  },
+  {
+    "id": "garage-mid",
+    "slug": "garage-mid",
+    "name": "中区车库街区夜色短途线",
+    "shortName": "车库街区",
+    "x": 1660,
+    "y": 1105,
+    "price": 118,
+    "rating": 4.6,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/garage-block.png",
+    "tags": [
+      "夜色",
+      "街区",
+      "城市感"
+    ],
+    "summary": "车位、红绿灯和路肩构成了最具都市像素味道的一块区域。",
+    "description": "适合延伸为夜游或支线路线，能突出素材包的城市交通元素。",
+    "highlights": [
+      "城市道路细节",
+      "霓虹夜游氛围",
+      "适合支线任务"
+    ],
+    "productUrl": "./product.html?id=garage-mid"
+  },
+  {
+    "id": "metro-mid",
+    "slug": "metro-mid",
+    "name": "中轴地铁门厅通勤线",
+    "shortName": "地铁门厅",
+    "x": 2550,
+    "y": 1200,
+    "price": 98,
+    "rating": 4.5,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/metro-facade.png",
+    "tags": [
+      "通勤",
+      "建筑",
+      "故事"
+    ],
+    "summary": "大门厅和道路连接处最适合放置通勤主题任务与剧情节点。",
+    "description": "可延展为路线叙事或任务交接点，突出城市节奏感。",
+    "highlights": [
+      "门厅建筑立面",
+      "适合剧情交互",
+      "连通主干道"
+    ],
+    "productUrl": "./product.html?id=metro-mid"
+  },
+  {
+    "id": "arcade-mid",
+    "slug": "arcade-mid",
+    "name": "街机屋顶高点俯瞰线",
+    "shortName": "屋顶高点",
+    "x": 3330,
+    "y": 1200,
+    "price": 138,
+    "rating": 4.9,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/arcade-roof.png",
+    "tags": [
+      "屋顶",
+      "俯瞰",
+      "隐藏点"
+    ],
+    "summary": "这里像是支线奖励关卡，屋顶线条和街角布置都很有像素冒险味。",
+    "description": "推荐作为隐藏彩蛋点位，适合与探索成就系统结合。",
+    "highlights": [
+      "高点位视角",
+      "彩蛋氛围强",
+      "适合成就系统"
+    ],
+    "productUrl": "./product.html?id=arcade-mid"
+  },
+  {
+    "id": "civic-south",
+    "slug": "civic-south",
+    "name": "南区广场午后散步线",
+    "shortName": "南区广场",
+    "x": 470,
+    "y": 1750,
+    "price": 126,
+    "rating": 4.8,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/civic-square.png",
+    "tags": [
+      "地标",
+      "街拍",
+      "散步"
+    ],
+    "summary": "在更安静的街区重看经典立面，会有完全不同的城市节奏。",
+    "description": "适合补足南区探索，让整张地图从北到南形成完整回路。",
+    "highlights": [
+      "经典立面复访",
+      "更松弛的步行体验",
+      "南区收集节点"
+    ],
+    "productUrl": "./product.html?id=civic-south"
+  },
+  {
+    "id": "market-south",
+    "slug": "market-south",
+    "name": "南侧店招补给支线",
+    "shortName": "南侧店招",
+    "x": 1590,
+    "y": 1745,
+    "price": 104,
+    "rating": 4.7,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/market-corner.png",
+    "tags": [
+      "街区",
+      "补给",
+      "轻食"
+    ],
+    "summary": "把同类商业街换到南区之后，更像完成一次完整的城市支线。",
+    "description": "适合安排补给、轻任务和休息站逻辑。",
+    "highlights": [
+      "补给站定位清晰",
+      "明快店招视觉",
+      "适合支线串联"
+    ],
+    "productUrl": "./product.html?id=market-south"
+  },
+  {
+    "id": "neon-south",
+    "slug": "neon-south",
+    "name": "南端霓虹交通观察线",
+    "shortName": "南端夜巡",
+    "x": 2640,
+    "y": 1735,
+    "price": 146,
+    "rating": 4.6,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/neon-lane.png",
+    "tags": [
+      "夜巡",
+      "交通",
+      "街景"
+    ],
+    "summary": "车流与招牌被压缩在更紧凑的画面里，适合做结尾段的氛围路线。",
+    "description": "推荐放在后半段探索，让玩家在熟悉操作后进入更复杂的街景。",
+    "highlights": [
+      "节奏更密集",
+      "交通元素丰富",
+      "后半段氛围强化"
+    ],
+    "productUrl": "./product.html?id=neon-south"
+  },
+  {
+    "id": "terminal-south",
+    "slug": "terminal-south",
+    "name": "南端街角终局路线",
+    "shortName": "南端站台",
+    "x": 3620,
+    "y": 1865,
+    "price": 122,
+    "rating": 4.7,
+    "discoveryRadius": 92,
+    "image": "./assets/images/kenney/corner-stop.png",
+    "tags": [
+      "终局",
+      "站台",
+      "收束"
+    ],
+    "summary": "把最后一个路线点落在南端站台，会让整张地图像一趟完整的城市巡游。",
+    "description": "适合做最终路线点或引向下一章的出口。",
+    "highlights": [
+      "全图巡游收束",
+      "终点感强",
+      "方便续章扩展"
+    ],
+    "productUrl": "./product.html?id=terminal-south"
   }
 ]

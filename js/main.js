@@ -3,7 +3,7 @@ import { MapController } from './map.js';
 import { Player } from './player.js';
 import { createPoiMarkers, getClosestUndiscoveredPoi, loadPois, renderPois } from './pois.js';
 import { UIController } from './ui.js';
-import { clamp, distanceBetweenPoints, ensureStateShape, getNearestRepeatedPosition, getQueryParam, getState, saveState } from './utils.js';
+import { clamp, distanceBetweenPoints, ensureStateShape, getQueryParam, getState, saveState } from './utils.js';
 
 async function init() {
   const scene = document.querySelector('#scene');
@@ -43,8 +43,8 @@ async function init() {
   }
 
   ui.bindControls({
-    onZoomIn: () => map.adjustZoom(0.12),
-    onZoomOut: () => map.adjustZoom(-0.12),
+    onZoomIn: () => map.adjustZoom(0.1),
+    onZoomOut: () => map.adjustZoom(-0.1),
     onRecenter: () => {
       map.syncCenter(player.position);
       ui.flashToast('镜头已重新跟随当前角色');
@@ -70,7 +70,7 @@ async function init() {
   if (focusId) {
     const focusPoi = pois.find((poi) => poi.id === focusId);
     if (focusPoi) {
-      player.position = { x: focusPoi.x, y: focusPoi.y + 46 };
+      player.position = { x: focusPoi.x, y: focusPoi.y + 80 };
       map.syncCenter(player.position);
       if (discoveredSet.has(focusPoi.id)) {
         ui.openCard(focusPoi);
@@ -126,8 +126,7 @@ async function init() {
   function maybeDiscover() {
     for (const poi of pois) {
       if (discoveredSet.has(poi.id)) continue;
-      const worldPoi = getNearestRepeatedPosition(poi, player.position);
-      const distance = distanceBetweenPoints(player.position, worldPoi);
+      const distance = distanceBetweenPoints(player.position, poi);
       if (distance <= poi.discoveryRadius) {
         discoveredSet.add(poi.id);
         ui.updateProgress(discoveredSet.size, pois.length, pois, discoveredSet);
