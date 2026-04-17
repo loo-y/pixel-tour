@@ -73,15 +73,18 @@ export class MapController {
     const rect = this.scene.getBoundingClientRect();
     this.width = rect.width || this.width;
     this.height = rect.height || this.height;
-    this.zoom = clamp(this.zoom || this.computeInitialZoom(), 0.72, 2.2);
+    this.zoom = clamp(this.zoom || this.computeInitialZoom(), 0.95, 2.2);
   }
 
   computeInitialZoom() {
-    return clamp(Math.min(this.width / 1240, this.height / 760), 0.8, 1.45);
+    if (this.width < 700) {
+      return clamp(Math.min(this.width / 720, this.height / 620), 1.02, 1.22);
+    }
+    return clamp(Math.min(this.width / 980, this.height / 700), 1.18, 1.42);
   }
 
   adjustZoom(delta) {
-    this.zoom = clamp(this.zoom + delta, 0.65, 2.2);
+    this.zoom = clamp(this.zoom + delta, 0.92, 2.2);
     this.syncCenter(this.camera);
   }
 

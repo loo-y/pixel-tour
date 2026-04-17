@@ -90,7 +90,7 @@ export class Player {
     const sprite = this.frames[spriteIds[frameIndex]];
     if (!sprite) return;
 
-    const drawSize = 16 * zoom * 1.38;
+    const drawSize = Math.max(28, 16 * zoom * 1.38);
     const bob = this.isMoving ? Math.sin(this.step * Math.PI) * 1.3 : Math.sin(this.step) * 0.45;
 
     ctx.save();
