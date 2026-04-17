@@ -1,20 +1,30 @@
-import { clamp, MAP_BOUNDS } from './utils.js';
+import { clamp, DEFAULT_PLAYER_POSITION, WORLD_BOUNDS, loadImage } from './utils.js';
 
-function drawCell(ctx, x, y, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, 1, 1);
-}
+const FRAME_MAP = {
+  down: ['0024', '0051'],
+  up: ['0025', '0052'],
+  left: ['0026', '0053'],
+  right: ['0023', '0050'],
+};
 
 export class Player {
   constructor(startPosition) {
-    this.position = { ...startPosition };
+    this.position = { ...(startPosition ?? DEFAULT_PLAYER_POSITION) };
     this.input = { x: 0, y: 0 };
     this.target = null;
     this.direction = 'down';
-    this.speedMeters = 165;
+    this.speed = 126;
     this.isMoving = false;
     this.step = 0;
     this.celebrationTimer = 0;
+    this.frames = {};
+  }
+
+  async init() {
+    const uniqueFrames = [...new Set(Object.values(FRAME_MAP).flat())];
+    await Promise.all(uniqueFrames.map(async (frameId) => {
+      this.frames[frameId] = await loadImage(`./kenney_rpg-urban-pack/Tiles/tile_${frameId}.png`);
+    }));
   }
 
   setInput(vector) {
@@ -36,14 +46,14 @@ export class Player {
     let velocity = { ...this.input };
 
     if (Math.hypot(velocity.x, velocity.y) < 0.12 && this.target) {
-      const metersX = (this.target.lng - this.position.lng) * 111320 * Math.cos((this.position.lat * Math.PI) / 180);
-      const metersY = (this.target.lat - this.position.lat) * 111320;
-      const distance = Math.hypot(metersX, metersY);
+      const dx = this.target.x - this.position.x;
+      const dy = this.target.y - this.position.y;
+      const distance = Math.hypot(dx, dy);
 
-      if (distance < 18) {
+      if (distance < 10) {
         this.target = null;
       } else {
-        velocity = { x: metersX / distance, y: metersY / distance };
+        velocity = { x: dx / distance, y: dy / distance };
       }
     }
 
@@ -53,106 +63,43 @@ export class Player {
     if (this.isMoving) {
       velocity.x /= magnitude;
       velocity.y /= magnitude;
-      const moveMeters = this.speedMeters * dt;
-      const latDelta = (velocity.y * moveMeters) / 111320;
-      const lngDelta = (velocity.x * moveMeters) / (111320 * Math.cos((this.position.lat * Math.PI) / 180));
-      this.position.lat = clamp(this.position.lat + latDelta, MAP_BOUNDS.south, MAP_BOUNDS.north);
-      this.position.lng = clamp(this.position.lng + lngDelta, MAP_BOUNDS.west, MAP_BOUNDS.east);
+      this.position.x = clamp(this.position.x + velocity.x * this.speed * dt, 18, WORLD_BOUNDS.width - 18);
+      this.position.y = clamp(this.position.y + velocity.y * this.speed * dt, 18, WORLD_BOUNDS.height - 18);
 
       if (Math.abs(velocity.x) > Math.abs(velocity.y)) {
         this.direction = velocity.x > 0 ? 'right' : 'left';
       } else {
-        this.direction = velocity.y > 0 ? 'up' : 'down';
+        this.direction = velocity.y > 0 ? 'down' : 'up';
       }
     }
 
-    this.step += dt * (this.isMoving ? 12 : 2.8);
+    this.step += dt * (this.isMoving ? 9 : 2.6);
     this.celebrationTimer = Math.max(0, this.celebrationTimer - dt);
   }
 
-  render(ctx, point) {
-    const scale = 4;
-    const bob = this.isMoving ? Math.sin(this.step) * 1.4 : Math.sin(this.step * 0.6) * 0.45;
-    const legSwing = this.isMoving ? Math.sin(this.step) : 0;
-    const armSwing = this.isMoving ? Math.sin(this.step + Math.PI / 2) : 0;
-    const celebrate = this.celebrationTimer > 0;
+  render(ctx, point, zoom) {
+    const spriteIds = FRAME_MAP[this.direction];
+    const frameIndex = this.isMoving ? Math.floor(this.step) % spriteIds.length : 0;
+    const sprite = this.frames[spriteIds[frameIndex]];
+    if (!sprite) return;
+
+    const drawSize = 16 * zoom * 1.38;
+    const bob = this.isMoving ? Math.sin(this.step * Math.PI) * 1.3 : Math.sin(this.step) * 0.45;
 
     ctx.save();
-    ctx.translate(point.x, point.y - 18 + bob);
-    ctx.scale(scale, scale);
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = 'rgba(34, 42, 69, 0.28)';
+    ctx.beginPath();
+    ctx.ellipse(point.x, point.y + drawSize * 0.38, drawSize * 0.34, drawSize * 0.16, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.drawImage(sprite, point.x - drawSize / 2, point.y - drawSize * 0.78 + bob, drawSize, drawSize);
 
-    ctx.fillStyle = 'rgba(2, 6, 23, 0.38)';
-    ctx.fillRect(-3, 9.6, 6, 1.4);
-
-    const leftLeg = celebrate ? -1 : legSwing > 0 ? -1.3 : -0.6;
-    const rightLeg = celebrate ? 1 : legSwing < 0 ? 0.7 : 1.35;
-    const leftArmY = celebrate ? -0.2 : 1.2 + armSwing * 0.45;
-    const rightArmY = celebrate ? -0.2 : 1.2 - armSwing * 0.45;
-
-    drawCell(ctx, -2, -4, '#ffcc8e');
-    drawCell(ctx, -1, -4, '#ffcc8e');
-    drawCell(ctx, 0, -4, '#ffcc8e');
-    drawCell(ctx, 1, -4, '#ffcc8e');
-    drawCell(ctx, -2, -3, '#ffcc8e');
-    drawCell(ctx, -1, -3, '#ffcc8e');
-    drawCell(ctx, 0, -3, '#ffcc8e');
-    drawCell(ctx, 1, -3, '#ffcc8e');
-
-    for (let x = -2; x <= 1; x += 1) {
-      drawCell(ctx, x, -5, '#ef4444');
+    if (this.celebrationTimer > 0) {
+      ctx.fillStyle = '#f8d96b';
+      ctx.fillRect(point.x - 8, point.y - drawSize * 0.9, 4, 4);
+      ctx.fillRect(point.x + 4, point.y - drawSize * 1.02, 4, 4);
+      ctx.fillRect(point.x - 1, point.y - drawSize * 1.1, 4, 4);
     }
-    drawCell(ctx, -3, -4, '#ef4444');
-    drawCell(ctx, 2, -4, '#ef4444');
-
-    drawCell(ctx, -1, -2, '#0f172a');
-    drawCell(ctx, 0, -2, '#0f172a');
-
-    drawCell(ctx, -2, -1, '#2563eb');
-    drawCell(ctx, -1, -1, '#2563eb');
-    drawCell(ctx, 0, -1, '#2563eb');
-    drawCell(ctx, 1, -1, '#2563eb');
-    drawCell(ctx, -2, 0, '#2563eb');
-    drawCell(ctx, -1, 0, '#38bdf8');
-    drawCell(ctx, 0, 0, '#38bdf8');
-    drawCell(ctx, 1, 0, '#2563eb');
-    drawCell(ctx, -2, 1, '#2563eb');
-    drawCell(ctx, -1, 1, '#2563eb');
-    drawCell(ctx, 0, 1, '#2563eb');
-    drawCell(ctx, 1, 1, '#2563eb');
-
-    if (this.direction === 'left') {
-      drawCell(ctx, 2, -1, '#1d4ed8');
-      drawCell(ctx, 2, 0, '#1d4ed8');
-    } else if (this.direction === 'right') {
-      drawCell(ctx, -3, -1, '#1d4ed8');
-      drawCell(ctx, -3, 0, '#1d4ed8');
-    } else {
-      drawCell(ctx, -3, -1, '#1d4ed8');
-      drawCell(ctx, -3, 0, '#1d4ed8');
-      drawCell(ctx, 2, -1, '#1d4ed8');
-      drawCell(ctx, 2, 0, '#1d4ed8');
-    }
-
-    drawCell(ctx, -3, leftArmY, '#ffcc8e');
-    drawCell(ctx, 2, rightArmY, '#ffcc8e');
-    drawCell(ctx, -3, leftArmY + 1, '#ffcc8e');
-    drawCell(ctx, 2, rightArmY + 1, '#ffcc8e');
-
-    drawCell(ctx, leftLeg, 2, '#0f172a');
-    drawCell(ctx, leftLeg, 3, '#0f172a');
-    drawCell(ctx, rightLeg, 2, '#0f172a');
-    drawCell(ctx, rightLeg, 3, '#0f172a');
-
-    drawCell(ctx, -2, 4, '#f97316');
-    drawCell(ctx, 1, 4, '#f97316');
-
-    if (celebrate) {
-      ctx.fillStyle = '#facc15';
-      ctx.fillRect(-4.5, -6.5, 1, 1);
-      ctx.fillRect(3.5, -7, 1, 1);
-      ctx.fillRect(0.5, -8.2, 1, 1);
-    }
-
     ctx.restore();
   }
 }

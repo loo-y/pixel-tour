@@ -3,7 +3,7 @@ import { MapController } from './map.js';
 import { Player } from './player.js';
 import { createPoiMarkers, getClosestUndiscoveredPoi, loadPois, renderPois } from './pois.js';
 import { UIController } from './ui.js';
-import { clamp, ensureStateShape, getQueryParam, getState, saveState } from './utils.js';
+import { clamp, distanceBetweenPoints, ensureStateShape, getQueryParam, getState, saveState } from './utils.js';
 
 async function init() {
   const scene = document.querySelector('#scene');
@@ -17,12 +17,13 @@ async function init() {
 
   const ui = new UIController();
   const map = new MapController(scene);
-  const mapStatus = await map.init(persisted.lastPosition);
   const player = new Player(persisted.lastPosition);
+  const mapStatus = await map.init(player.position);
+  await player.init();
 
   const markers = createPoiMarkers(poiLayer, pois, (poi) => {
     if (!discoveredSet.has(poi.id)) {
-      ui.flashToast(`靠近 ${poi.shortName} 后即可解锁产品卡片`);
+      ui.flashToast(`先走近 ${poi.shortName}，再解锁这条城市路线`);
       return;
     }
     ui.openCard(poi);
@@ -30,12 +31,23 @@ async function init() {
 
   markers.forEach((marker, id) => loopMarker(marker, discoveredSet.has(id)));
 
+  let joystickInput = { x: 0, y: 0 };
+  const keyState = new Set();
+
+  function persist() {
+    saveState({
+      discovered: [...discoveredSet],
+      lastPosition: player.position,
+      introDismissed: ui.introDismissed,
+    });
+  }
+
   ui.bindControls({
-    onZoomIn: () => map.adjustZoom(0.35),
-    onZoomOut: () => map.adjustZoom(-0.35),
+    onZoomIn: () => map.adjustZoom(0.12),
+    onZoomOut: () => map.adjustZoom(-0.12),
     onRecenter: () => {
       map.syncCenter(player.position);
-      ui.flashToast('已重新聚焦当前探索位置');
+      ui.flashToast('镜头已重新跟随当前角色');
     },
     onIntroDismiss: persist,
     onJoystick: (vector) => {
@@ -58,18 +70,13 @@ async function init() {
   if (focusId) {
     const focusPoi = pois.find((poi) => poi.id === focusId);
     if (focusPoi) {
-      map.syncCenter(focusPoi);
+      player.position = { x: focusPoi.x, y: focusPoi.y + 46 };
+      map.syncCenter(player.position);
       if (discoveredSet.has(focusPoi.id)) {
         ui.openCard(focusPoi);
-        ui.flashToast(`已定位到 ${focusPoi.shortName}`);
-      } else {
-        ui.flashToast(`已为你标记 ${focusPoi.shortName}，靠近后即可解锁`);
       }
     }
   }
-
-  let joystickInput = { x: 0, y: 0 };
-  const keyState = new Set();
 
   const resizeCanvas = () => {
     const rect = scene.getBoundingClientRect();
@@ -99,46 +106,31 @@ async function init() {
   scene.addEventListener('pointerdown', (event) => {
     if (event.target.closest('button, a, [data-ui-block]')) return;
     const rect = scene.getBoundingClientRect();
-    const target = map.screenToLatLng({
+    const target = map.screenToWorld({
       x: event.clientX - rect.left,
       y: event.clientY - rect.top,
     });
     player.setTarget(target);
-    ui.flashToast('已设置新的探索目标');
+    ui.flashToast('已标记新的街区探索目标');
   });
 
   function getKeyboardVector() {
     const vector = { x: 0, y: 0 };
     if (keyState.has('arrowleft') || keyState.has('a')) vector.x -= 1;
     if (keyState.has('arrowright') || keyState.has('d')) vector.x += 1;
-    if (keyState.has('arrowup') || keyState.has('w')) vector.y += 1;
-    if (keyState.has('arrowdown') || keyState.has('s')) vector.y -= 1;
+    if (keyState.has('arrowup') || keyState.has('w')) vector.y -= 1;
+    if (keyState.has('arrowdown') || keyState.has('s')) vector.y += 1;
     return vector;
-  }
-
-  let lastTime = performance.now();
-  let lastSavedAt = lastTime;
-  function persist() {
-    saveState({
-      discovered: [...discoveredSet],
-      lastPosition: player.position,
-      introDismissed: ui.introDismissed,
-    });
-    lastSavedAt = performance.now();
   }
 
   function maybeDiscover() {
     for (const poi of pois) {
       if (discoveredSet.has(poi.id)) continue;
-      const dx = poi.lng - player.position.lng;
-      const dy = poi.lat - player.position.lat;
-      const lngMeters = dx * 111320 * Math.cos((player.position.lat * Math.PI) / 180);
-      const latMeters = dy * 111320;
-      const distance = Math.hypot(lngMeters, latMeters);
+      const distance = distanceBetweenPoints(player.position, poi);
       if (distance <= poi.discoveryRadius) {
         discoveredSet.add(poi.id);
         ui.updateProgress(discoveredSet.size, pois.length, pois, discoveredSet);
-        ui.flashToast(`发现新景点：${poi.shortName}`);
+        ui.flashToast(`发现新路线：${poi.shortName}`);
         ui.openCard(poi);
         player.celebrate();
         const marker = markers.get(poi.id);
@@ -149,6 +141,9 @@ async function init() {
       }
     }
   }
+
+  let lastTime = performance.now();
+  let lastSavedAt = lastTime;
 
   function frame(now) {
     const dt = Math.min(0.04, (now - lastTime) / 1000);
@@ -163,11 +158,7 @@ async function init() {
     map.syncCenter(player.position);
 
     const closest = getClosestUndiscoveredPoi(pois, player.position, discoveredSet);
-    if (closest) {
-      ui.updateNearest(closest.poi, closest.distance);
-    } else {
-      ui.updateNearest(null, Infinity);
-    }
+    ui.updateNearest(closest?.poi ?? null, closest?.distance ?? Infinity);
 
     map.drawBackground(ctx, now / 1000, discoveredSet.size / pois.length);
     renderPois({
@@ -177,12 +168,12 @@ async function init() {
       discoveredSet,
       playerPosition: player.position,
     });
-
-    player.render(ctx, map.project(player.position));
+    player.render(ctx, map.project(player.position), map.zoom);
     maybeDiscover();
 
     if (now - lastSavedAt > 1800) {
       persist();
+      lastSavedAt = now;
     }
 
     requestAnimationFrame(frame);
@@ -194,6 +185,6 @@ async function init() {
 init().catch((error) => {
   console.error(error);
   const toast = document.querySelector('#toast');
-  toast.textContent = '启动失败，请刷新页面后重试';
+  toast.textContent = 'Kenney 城市地图加载失败，请刷新页面后重试';
   toast.style.opacity = '1';
 });

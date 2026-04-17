@@ -3,26 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixel Tour · 像素游上海</title>
-    <meta name="description" content="在上海地图上操控像素小人探索城市地标，解锁旅游产品卡片并跳转详情页。" />
+    <title>Pixel Tour · Kenney Urban Edition</title>
+    <meta name="description" content="基于 Kenney RPG Urban Pack 重制的像素城市探索版 Pixel Tour。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
     <script>
-      window.PIXEL_TOUR_CONFIG = window.PIXEL_TOUR_CONFIG || {
-        googleMapsApiKey: localStorage.getItem('pixel-tour-google-maps-key') || '',
-      };
       window.tailwind = window.tailwind || {};
       window.tailwind.config = {
         theme: {
           extend: {
             colors: {
-              accent: '#FF6B00',
-              cyan: '#00BFFF',
-              gold: '#FFD700',
+              accent: '#F3A34D',
+              coral: '#E56A3B',
+              ink: '#403B69',
             },
             boxShadow: {
-              hud: '0 20px 45px rgba(2, 6, 23, 0.32)',
+              hud: '0 12px 0 rgba(86, 78, 134, 0.22)',
             },
           },
         },
@@ -31,33 +28,33 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
-  <body class="font-['Noto_Sans_SC'] text-slate-100 antialiased">
+  <body class="font-['Noto_Sans_SC'] text-ink antialiased">
     <div class="px-3 py-3 md:px-4 md:py-4">
       <div class="mx-auto flex max-w-[1600px] flex-col gap-3">
         <header class="hud-surface rounded-[28px] px-5 py-4">
           <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div class="max-w-[560px]">
-              <div class="mb-2 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-slate-300">
+            <div class="max-w-[620px]">
+              <div class="mb-2 inline-flex items-center gap-3 rounded-full border-2 border-[#8f8ac0]/40 bg-white/50 px-3 py-1 text-[11px] uppercase tracking-[0.28em] text-[#5f557f]">
                 <span class="pixel-font text-accent">Pixel Tour</span>
-                <span>像素游上海 MVP</span>
+                <span>Kenney Urban Edition</span>
               </div>
-              <h1 class="text-2xl font-semibold tracking-tight text-white md:text-4xl">在上海 2D 地图里，边探索边解锁旅游产品卡片</h1>
-              <p class="mt-2 max-w-[60ch] text-sm leading-6 text-slate-300 md:text-base">键盘、点击地图或拖动虚拟摇杆控制像素旅行家。靠近地标时会触发发现动画、产品卡片弹窗和详情页跳转。</p>
+              <h1 class="text-2xl font-semibold tracking-tight text-[#403b69] md:text-4xl">把 Kenney 城市素材变成一张可漫游、可发现、可转化的 2D 像素地图</h1>
+              <p class="mt-2 max-w-[62ch] text-sm leading-6 text-[#5f557f] md:text-base">这个分支用 <code>kenney_rpg-urban-pack</code> 重制了主界面：整张城市地图、角色立绘、路口氛围和产品图全部围绕素材包的观感来做。</p>
             </div>
 
-            <div class="flex w-full flex-col gap-3 lg:max-w-[520px]">
+            <div class="flex w-full flex-col gap-3 lg:max-w-[560px]">
               <div class="flex flex-wrap items-center gap-3">
-                <span id="map-mode" class="status-pill">离线像素地图</span>
+                <span id="map-mode" class="status-pill">Kenney Urban Pack</span>
                 <span class="status-pill">WASD / 方向键 / 点击寻路</span>
-                <span class="status-pill">GSAP + Motion 动画</span>
+                <span class="status-pill">素材包风格重制</span>
               </div>
               <div>
-                <div class="mb-2 flex items-center justify-between text-sm text-slate-300">
-                  <span id="progress-text">已发现 0/0 个景点</span>
-                  <span>探索进度</span>
+                <div class="mb-2 flex items-center justify-between text-sm text-[#5f557f]">
+                  <span id="progress-text">已发现 0/0 个路线点</span>
+                  <span>城市收集进度</span>
                 </div>
-                <div class="h-3 overflow-hidden rounded-full bg-white/10">
-                  <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-accent via-gold to-cyan" style="width: 0%"></div>
+                <div class="h-3 overflow-hidden rounded-full border-2 border-[#8f8ac0]/30 bg-white/60">
+                  <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-accent to-coral" style="width: 0%"></div>
                 </div>
               </div>
               <div id="collection-list" class="flex flex-wrap gap-2"></div>
@@ -65,9 +62,8 @@
           </div>
         </header>
 
-        <section class="scene border border-white/10">
+        <section class="scene border-4 border-[#8f8ac0]/50">
           <div id="scene" class="scene">
-            <div id="google-map" aria-hidden="true"></div>
             <canvas id="game-canvas"></canvas>
             <div id="poi-layer" aria-hidden="true"></div>
             <div id="toast" class="toast" aria-live="polite"></div>
@@ -76,15 +72,15 @@
             <div class="pointer-events-none absolute inset-x-0 top-0 flex flex-col gap-3 p-4 md:p-6">
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="hud-surface pointer-events-auto max-w-[420px] rounded-[22px] px-4 py-3 shadow-hud">
-                  <div class="mb-2 text-xs uppercase tracking-[0.24em] text-slate-400">当前探索目标</div>
-                  <p id="nearest-poi" class="text-sm leading-6 text-slate-100 md:text-base">加载中...</p>
+                  <div class="mb-2 text-xs uppercase tracking-[0.24em] text-[#766caa]">当前最近路线点</div>
+                  <p id="nearest-poi" class="text-sm leading-6 text-[#4c456e] md:text-base">加载中...</p>
                 </div>
-                <div class="hud-surface pointer-events-auto rounded-[22px] px-4 py-3 text-sm text-slate-200 shadow-hud">
-                  <div class="mb-2 text-xs uppercase tracking-[0.24em] text-slate-400">MVP 指引</div>
-                  <ul class="grid gap-1 text-sm leading-6 text-slate-200">
-                    <li>靠近问号地标自动发现产品</li>
-                    <li>已发现地标可反复点击查看卡片</li>
-                    <li>点击卡片 CTA 进入详情页</li>
+                <div class="hud-surface pointer-events-auto rounded-[22px] px-4 py-3 text-sm text-[#564e7a] shadow-hud">
+                  <div class="mb-2 text-xs uppercase tracking-[0.24em] text-[#766caa]">重制重点</div>
+                  <ul class="grid gap-1 text-sm leading-6">
+                    <li>整张地图改为 Kenney 城市样张风格</li>
+                    <li>角色改为素材包自带像素人物</li>
+                    <li>路线卡片改为像素城市导览感</li>
                   </ul>
                 </div>
               </div>
@@ -97,23 +93,23 @@
                     <div id="joystick-base" class="joystick-base">
                       <div id="joystick-knob" class="joystick-knob"></div>
                     </div>
-                    <div class="text-center text-xs uppercase tracking-[0.22em] text-slate-400">触屏摇杆</div>
+                    <div class="text-center text-xs uppercase tracking-[0.22em] text-[#766caa]">触屏摇杆</div>
                   </div>
                   <div class="flex items-center gap-2">
                     <button id="zoom-in" type="button" class="icon-btn" aria-label="放大地图">+</button>
                     <button id="zoom-out" type="button" class="icon-btn" aria-label="缩小地图">−</button>
-                    <button id="recenter-btn" type="button" class="rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white">聚焦当前位置</button>
+                    <button id="recenter-btn" type="button" class="rounded-full border-2 border-[#8f8ac0]/40 bg-white/70 px-4 py-3 text-sm font-medium text-[#4c456e]">镜头跟随角色</button>
                   </div>
                 </div>
 
-                <div class="hud-surface pointer-events-auto max-w-[430px] rounded-[28px] px-4 py-4 shadow-hud">
-                  <div class="mb-2 flex items-center justify-between text-xs uppercase tracking-[0.24em] text-slate-400">
-                    <span>控制说明</span>
-                    <span>Desktop + Mobile</span>
+                <div class="hud-surface pointer-events-auto max-w-[460px] rounded-[28px] px-4 py-4 shadow-hud">
+                  <div class="mb-2 flex items-center justify-between text-xs uppercase tracking-[0.24em] text-[#766caa]">
+                    <span>操作提示</span>
+                    <span>Branch Variant</span>
                   </div>
-                  <div class="grid gap-2 text-sm leading-6 text-slate-200">
-                    <p>桌面端：WASD / 方向键移动，点击地图寻路。</p>
-                    <p>移动端：拖动左下角摇杆探索，右侧产品卡会自动以底部抽屉出现。</p>
+                  <div class="grid gap-2 text-sm leading-6 text-[#564e7a]">
+                    <p>桌面端：WASD / 方向键移动，点击街区设置行进目标。</p>
+                    <p>移动端：用左下角摇杆巡游城市。靠近路线点后会弹出像素导览卡片。</p>
                   </div>
                 </div>
               </div>
@@ -122,15 +118,15 @@
             <div id="intro-overlay" class="intro-panel" data-ui-block>
               <div class="space-y-4">
                 <div data-intro-item>
-                  <div class="mb-2 text-xs uppercase tracking-[0.28em] text-orange-300">探索引导</div>
-                  <h2 class="text-xl font-semibold text-white">欢迎来到 Pixel Tour 上海地图</h2>
+                  <div class="mb-2 text-xs uppercase tracking-[0.28em] text-[#d46f43]">素材包重制版</div>
+                  <h2 class="text-xl font-semibold text-[#403b69]">欢迎进入 Kenney Urban Pack 城市地图</h2>
                 </div>
-                <p data-intro-item class="text-sm leading-6 text-slate-300">点击地图或使用摇杆移动像素旅行家，靠近 POI 问号时会触发粒子庆祝、卡片弹窗和详情页入口。</p>
-                <div data-intro-item class="flex flex-wrap gap-2 text-xs text-slate-400">
-                  <span class="status-pill">发现范围自动触发</span>
-                  <span class="status-pill">进度自动保存到 localStorage</span>
+                <p data-intro-item class="text-sm leading-6 text-[#5f557f]">这个版本不再模拟真实地图，而是直接把素材包样张变成一张可探索城市。走近每个街区节点，就能解锁一条像素导览路线。</p>
+                <div data-intro-item class="flex flex-wrap gap-2 text-xs text-[#766caa]">
+                  <span class="status-pill">角色与城市风格统一</span>
+                  <span class="status-pill">进度自动写入 localStorage</span>
                 </div>
-                <button id="intro-dismiss" type="button" data-intro-item class="rounded-full bg-gradient-to-r from-accent to-gold px-5 py-3 text-sm font-semibold text-slate-950">开始探索上海</button>
+                <button id="intro-dismiss" type="button" data-intro-item class="rounded-full bg-gradient-to-r from-accent to-coral px-5 py-3 text-sm font-semibold text-white">开始巡游城市</button>
               </div>
             </div>
           </div>
@@ -143,27 +139,27 @@
       <div class="p-4 md:p-5">
         <div class="mb-4 flex items-center justify-between gap-3">
           <div>
-            <div class="mb-1 text-xs uppercase tracking-[0.24em] text-slate-400">探索游戏发现</div>
-            <h2 id="sheet-title" class="text-xl font-semibold text-slate-950">产品标题</h2>
+            <div class="mb-1 text-xs uppercase tracking-[0.24em] text-[#7b72aa]">Urban Route Unlocked</div>
+            <h2 id="sheet-title" class="text-xl font-semibold text-[#403b69]">产品标题</h2>
           </div>
-          <button id="sheet-close" type="button" class="sheet-close flex h-10 w-10 items-center justify-center rounded-full text-slate-600">×</button>
+          <button id="sheet-close" type="button" class="sheet-close flex h-10 w-10 items-center justify-center rounded-full text-[#5c547d]">×</button>
         </div>
         <div class="sheet-image-wrap mb-4">
           <img id="sheet-image" src="" alt="" />
         </div>
-        <p id="sheet-description" class="text-sm leading-6 text-slate-600"></p>
+        <p id="sheet-description" class="text-sm leading-6 text-[#5f557f]"></p>
         <div class="mt-4 flex items-end justify-between gap-3">
           <div>
-            <div id="sheet-price" class="text-3xl font-semibold text-slate-950"></div>
-            <div id="sheet-rating" class="mt-1 text-sm text-slate-500"></div>
+            <div id="sheet-price" class="text-3xl font-semibold text-[#403b69]"></div>
+            <div id="sheet-rating" class="mt-1 text-sm text-[#766caa]"></div>
           </div>
           <div id="sheet-tags" class="flex flex-wrap justify-end gap-2"></div>
         </div>
-        <div class="mt-5 rounded-[22px] bg-slate-100 p-4">
-          <div class="mb-2 text-xs uppercase tracking-[0.22em] text-slate-500">体验亮点</div>
-          <ul id="sheet-highlights" class="grid gap-2 text-sm text-slate-700"></ul>
+        <div class="mt-5 rounded-[22px] border-2 border-[#cfc7ec] bg-white/70 p-4">
+          <div class="mb-2 text-xs uppercase tracking-[0.22em] text-[#7b72aa]">路线亮点</div>
+          <ul id="sheet-highlights" class="grid gap-2 text-sm text-[#5f557f]"></ul>
         </div>
-        <a id="sheet-link" href="./product.html" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-accent to-gold px-5 py-3 text-sm font-semibold text-slate-950">立即查看详情</a>
+        <a id="sheet-link" href="./product.html" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-accent to-coral px-5 py-3 text-sm font-semibold text-white">查看路线详情</a>
       </div>
     </aside>
 

@@ -15,7 +15,7 @@ async function initProductPage() {
   document.querySelector('#product-image').src = poi.image;
   document.querySelector('#product-image').alt = poi.name;
   document.querySelector('#back-link').href = `./index.html?focus=${poi.id}`;
-  document.querySelector('#booking-demo').textContent = `MVP 演示说明：这里可接入你们官网的 ${poi.name} 正式详情页 / 预订页 API。`;
+  document.querySelector('#booking-demo').textContent = `分支说明：这个版本基于 Kenney RPG Urban Pack 重制。这里预留给 ${poi.name} 的正式详情页、路线介绍或任务系统入口。`;
 
   const tags = document.querySelector('#product-tags');
   poi.tags.forEach((tag) => {
@@ -33,8 +33,8 @@ async function initProductPage() {
   });
 
   document.querySelector('#discovery-status').textContent = state.discovered.includes(poi.id)
-    ? '已在探索地图中解锁'
-    : '尚未在探索地图中解锁';
+    ? '已在城市地图中解锁'
+    : '尚未在城市地图中解锁';
 }
 
 initProductPage().catch((error) => {

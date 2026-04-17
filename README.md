@@ -1,38 +1,35 @@
-# Pixel Tour（像素游上海）MVP
+# Pixel Tour · Kenney Urban Edition
 
-一个纯 HTML / Tailwind / 原生 JavaScript 的互动旅游小游戏原型：
+这个分支基于 `kenney_rpg-urban-pack` 做了一套独立风格版：
 
-- 在上海地图上控制像素旅行家探索
-- 靠近 POI 时自动触发发现动画
-- 弹出旅游产品卡片
-- 点击 CTA 进入本地详情页
-- localStorage 自动保存探索进度
-- 支持 Google Maps 2D roadmap（有 API Key 时）和离线像素地图回退
+- 主地图改为 Kenney RPG Urban Pack 样张风格城市
+- 主角改为素材包自带像素人物
+- 路线卡片图片来自样张裁切
+- HUD、弹窗、详情页统一为更接近素材包展示的亮色像素 UI
 
-## 目录结构
+## 分支定位
 
-```text
-.
-├── index.html
-├── product.html
-├── assets/images/
-├── css/styles.css
-├── data/shanghai-pois.json
-├── js/
-│   ├── animations.js
-│   ├── main.js
-│   ├── map.js
-│   ├── player.js
-│   ├── pois.js
-│   ├── product.js
-│   ├── ui.js
-│   └── utils.js
-└── docs/
-```
+这是一个**单独分支版本**，用于验证：
+
+1. 当地图视觉完全切换到通用 2D RPG 城市素材时，产品体验是否依然成立
+2. 是否可以把素材包中的样张直接转化为可探索地图
+3. 素材包风格是否更适合后续扩展成真正的 2D 小游戏城市
+
+## 当前能力
+
+- 点击 / 键盘 / 摇杆控制角色移动
+- 相机跟随角色移动
+- 距离触发路线解锁
+- 城市路线卡片弹窗
+- 路线详情页
+- localStorage 自动保存已解锁进度
+
+## 资源来源
+
+- `kenney_rpg-urban-pack/`：Kenney RPG Urban Pack（CC0）
+- `assets/images/kenney/`：从 `Sample.png` 裁切得到的路线图
 
 ## 本地运行
-
-因为页面会通过 `fetch()` 读取 `data/shanghai-pois.json`，请使用本地静态服务器：
 
 ```bash
 python3 -m http.server 4173
@@ -41,34 +38,13 @@ python3 -m http.server 4173
 然后访问：
 
 - `http://localhost:4173/index.html`
-- `http://localhost:4173/product.html?id=oriental-pearl`
+- `http://localhost:4173/product.html?id=civic-square`
 
-## Google Maps 配置（可选）
+## 说明
 
-默认会使用离线像素地图模式。如果你想切换到真实的 Google Maps 2D 底图：
+如果后续继续做这条支线，建议下一步：
 
-1. 申请 Google Maps JavaScript API Key
-2. 在浏览器控制台执行：
-
-```js
-localStorage.setItem('pixel-tour-google-maps-key', 'YOUR_API_KEY');
-location.reload();
-```
-
-或者直接在 `index.html` 的 `window.PIXEL_TOUR_CONFIG.googleMapsApiKey` 中写入。
-
-## 已完成的 MVP 能力
-
-- 像素旅行家渲染与移动（键盘 / 点击寻路 / 虚拟摇杆）
-- 上海 POI 数据与发现判定
-- GSAP 驱动 marker / 卡片 / toast 动画
-- Motion 驱动轻量 UI 过渡
-- 产品详情页
-- localStorage 探索进度保存
-
-## 后续建议
-
-- 接入真实旅游产品 API
-- 将 POI 标记切换为真实 Custom Overlay / AdvancedMarker 素材
-- 增加音效、脚步粒子和路径导航
-- 增加移动端底部拖拽关闭手势
+- 把样张背景替换为真正由 tile 拼出来的可编辑城市地图
+- 加入碰撞、行走层和可通行区域
+- 用素材包里的车辆、树木、店铺做更多任务点
+- 增加 NPC 对话与任务系统

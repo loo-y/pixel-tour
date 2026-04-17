@@ -1,4 +1,4 @@
-import { createElement, distanceInMeters } from './utils.js';
+import { createElement, distanceBetweenPoints } from './utils.js';
 
 export async function loadPois() {
   const response = await fetch('./data/shanghai-pois.json');
@@ -16,8 +16,8 @@ export function createPoiMarkers(layer, pois, handleClick) {
     button.type = 'button';
     button.dataset.poiId = poi.id;
     button.innerHTML = `
-      <span class="poi-marker__pulse"></span>
-      <span class="poi-marker__core"></span>
+      <span class="poi-marker__beacon"></span>
+      <span class="poi-marker__dot"></span>
       <span class="poi-marker__label pixel-font">${poi.shortName}</span>
     `;
     button.addEventListener('click', () => handleClick(poi));
@@ -32,9 +32,9 @@ export function renderPois({ pois, markers, adapter, discoveredSet, playerPositi
   pois.forEach((poi) => {
     const marker = markers.get(poi.id);
     const screenPoint = adapter.project(poi);
-    const distance = distanceInMeters(playerPosition, poi);
+    const distance = distanceBetweenPoints(playerPosition, poi);
     const discovered = discoveredSet.has(poi.id);
-    const nearby = !discovered && distance <= poi.discoveryRadius * 1.45;
+    const nearby = !discovered && distance <= poi.discoveryRadius * 1.5;
 
     marker.style.left = `${screenPoint.x}px`;
     marker.style.top = `${screenPoint.y}px`;
@@ -49,7 +49,7 @@ export function getClosestUndiscoveredPoi(pois, playerPosition, discoveredSet) {
 
   for (const poi of pois) {
     if (discoveredSet.has(poi.id)) continue;
-    const distance = distanceInMeters(playerPosition, poi);
+    const distance = distanceBetweenPoints(playerPosition, poi);
     if (!closest || distance < closest.distance) {
       closest = { poi, distance };
     }

@@ -54,13 +54,13 @@ export class UIController {
   }
 
   setMapStatus(mode, message) {
-    this.mapMode.textContent = mode === 'google' ? 'Google Maps' : '离线像素地图';
+    this.mapMode.textContent = mode === 'kenney' ? 'Kenney Urban Pack' : mode;
     this.mapStatus.textContent = message;
-    this.mapMode.classList.toggle('status-pill--accent', mode !== 'google');
+    this.mapMode.classList.add('status-pill--accent');
   }
 
   updateProgress(discoveredCount, totalCount, pois, discoveredSet) {
-    this.progressText.textContent = `已发现 ${discoveredCount}/${totalCount} 个景点`;
+    this.progressText.textContent = `已发现 ${discoveredCount}/${totalCount} 个路线点`;
     this.progressBar.style.width = `${(discoveredCount / totalCount) * 100}%`;
 
     this.collectionList.innerHTML = '';
@@ -74,12 +74,12 @@ export class UIController {
 
   updateNearest(poi, distance) {
     if (!poi) {
-      this.nearestPoi.textContent = '所有景点已解锁，试试点开卡片查看详情页。';
+      this.nearestPoi.textContent = '所有城市路线已解锁，试试点开卡片继续查看详情页。';
       return;
     }
 
     const hint = distance <= poi.discoveryRadius
-      ? `已进入 ${poi.shortName} 发现范围` : `距离 ${poi.shortName} 约 ${Math.round(distance)} 米`;
+      ? `已进入 ${poi.shortName} 解锁范围` : `距离 ${poi.shortName} 约 ${Math.round(distance)} 像素距离`;
     this.nearestPoi.textContent = hint;
   }
 
