@@ -1,0 +1,18 @@
+# Local OMX runtime artifacts
+.omx/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Dependency/build caches
+node_modules/
+dist/
+coverage/
+.vscode/
+.idea/

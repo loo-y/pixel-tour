@@ -1,0 +1,41 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b1837"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="river" x1="420" y1="0" x2="540" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" rx="34" fill="url(#bg)"/>
+  <path d="M470 -20C382 82 510 152 460 249C421 329 516 385 544 540" stroke="url(#river)" stroke-width="84" stroke-linecap="round" opacity="0.9"/>
+  <g opacity="0.2" stroke="#E2E8F0" stroke-width="2">
+    <path d="M0 120H800"/>
+    <path d="M0 230H800"/>
+    <path d="M0 340H800"/>
+    <path d="M120 0V520"/>
+    <path d="M260 0V520"/>
+    <path d="M640 0V520"/>
+  </g>
+  <g fill="#E2E8F0" opacity="0.18">
+    <rect x="112" y="248" width="78" height="148" rx="10"/>
+    <rect x="206" y="182" width="112" height="214" rx="14"/>
+    <rect x="332" y="218" width="84" height="178" rx="12"/>
+    <rect x="574" y="194" width="80" height="202" rx="12"/>
+    <rect x="664" y="234" width="64" height="162" rx="12"/>
+  </g>
+  <g filter="drop-shadow(0 0 14px #ff6b00)">
+    <path d="M250 382C250 314 286 276 334 276C382 276 418 314 418 382" stroke="#ff6b00" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="334" cy="236" r="28" fill="#ffd166"/>
+    <rect x="320" y="266" width="28" height="96" rx="14" fill="#ff6b00"/>
+    <circle cx="334" cy="236" r="58" stroke="#ffd166" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="6 10"/>
+  </g>
+  <g>
+    <rect x="44" y="42" width="168" height="42" rx="21" fill="#0F172A" fill-opacity="0.65" stroke="#ff6b00" stroke-opacity="0.5"/>
+    <text x="64" y="69" fill="#F8FAFC" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">PIXEL TOUR</text>
+    <text x="48" y="462" fill="#F8FAFC" font-size="64" font-weight="700" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">东方明珠</text>
+    <text x="50" y="494" fill="#CBD5E1" font-size="22" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif">探索发现的城市地标套票</text>
+  </g>
+</svg>

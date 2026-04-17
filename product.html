@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Tour · 产品详情</title>
+    <meta name="description" content="Pixel Tour 上海探索游戏里的旅游产品详情页。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              accent: '#FF6B00',
+              cyan: '#00BFFF',
+              gold: '#FFD700',
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="font-['Noto_Sans_SC'] text-slate-100 antialiased">
+    <div class="mx-auto min-h-screen max-w-[1400px] px-4 py-4 md:px-6 md:py-6">
+      <header class="hud-surface mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[28px] px-5 py-4">
+        <div>
+          <div class="mb-2 text-xs uppercase tracking-[0.24em] text-orange-300">Pixel Tour Detail</div>
+          <div class="text-2xl font-semibold text-white">探索发现后的产品详情页</div>
+        </div>
+        <a id="back-link" href="./index.html" class="rounded-full border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white">返回地图继续探索</a>
+      </header>
+
+      <main class="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+        <section class="hud-surface overflow-hidden rounded-[32px] p-4 md:p-6">
+          <div class="sheet-image-wrap overflow-hidden rounded-[28px]">
+            <img id="product-image" src="" alt="" class="w-full object-cover" />
+          </div>
+          <div class="mt-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div id="discovery-status" class="mb-3 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300"></div>
+              <h1 id="product-title" class="max-w-[16ch] text-3xl font-semibold tracking-tight text-white md:text-5xl"></h1>
+            </div>
+            <div class="text-right">
+              <div id="product-price" class="text-4xl font-semibold text-orange-300"></div>
+              <div id="product-rating" class="mt-2 text-sm text-slate-300"></div>
+            </div>
+          </div>
+          <p id="product-summary" class="mt-5 max-w-[60ch] text-lg leading-8 text-slate-200"></p>
+          <div id="product-tags" class="mt-5 flex flex-wrap gap-2"></div>
+          <div class="mt-6 rounded-[28px] bg-white/5 p-5">
+            <div class="mb-2 text-xs uppercase tracking-[0.22em] text-slate-400">详情介绍</div>
+            <p id="product-description" class="text-base leading-8 text-slate-200"></p>
+          </div>
+        </section>
+
+        <aside class="flex flex-col gap-4">
+          <section class="hud-surface rounded-[32px] p-5">
+            <div class="mb-3 text-xs uppercase tracking-[0.22em] text-slate-400">体验亮点</div>
+            <ul id="product-highlights" class="grid gap-3 text-sm leading-6 text-slate-200"></ul>
+          </section>
+          <section class="hud-surface rounded-[32px] p-5">
+            <div class="mb-3 text-xs uppercase tracking-[0.22em] text-slate-400">MVP 接口预留</div>
+            <p id="booking-demo" class="text-sm leading-6 text-slate-200"></p>
+            <a href="./index.html" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-accent to-gold px-5 py-3 text-sm font-semibold text-slate-950">回到探索地图</a>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./js/product.js"></script>
+  </body>
+</html>

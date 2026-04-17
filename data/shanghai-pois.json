@@ -1,0 +1,128 @@
+[
+  {
+    "id": "oriental-pearl",
+    "name": "东方明珠",
+    "title": "东方明珠塔夜景观光套票",
+    "tagline": "登塔看浦江夜景，体验上海最具代表性的城市天际线。",
+    "theme": "skyline",
+    "themeLabel": "Skyline Quest",
+    "lat": 31.239693,
+    "lng": 121.499809,
+    "price": 328,
+    "originalPrice": 398,
+    "rating": 4.9,
+    "duration": "3 小时",
+    "tags": ["夜景", "城市地标", "亲子友好"],
+    "description": "在像素探索中解锁上海最 iconic 的夜景机位。产品卡片突出高空观景、浦江两岸灯光秀与快速入场权益。",
+    "highlights": [
+      "登上主观景层，俯瞰浦东与外滩黄金夜景。",
+      "含快速入场权益，减少排队等待时间。",
+      "适合作为 Pixel-Tour 里的首个高转化 POI 卡片。"
+    ]
+  },
+  {
+    "id": "shanghai-tower",
+    "name": "上海中心",
+    "title": "上海中心 118 层云端观景体验",
+    "tagline": "冲上上海最高观景层，感受云端速度与摩天楼视觉震撼。",
+    "theme": "skyline",
+    "themeLabel": "Skyline Quest",
+    "lat": 31.233568,
+    "lng": 121.505504,
+    "price": 369,
+    "originalPrice": 439,
+    "rating": 4.8,
+    "duration": "2.5 小时",
+    "tags": ["高空观景", "网红打卡", "城市视野"],
+    "description": "作为 MVP 中的进阶 POI，上海中心强化“更高、更酷、更值得分享”的探索奖励感。",
+    "highlights": [
+      "超高速电梯直达 118 层，沉浸式体验魔都天际线。",
+      "适合串联东方明珠形成双塔路线玩法。",
+      "卡片内容强调高空拍照与晚霞时段推荐。"
+    ]
+  },
+  {
+    "id": "bund-cruise",
+    "name": "外滩游船",
+    "title": "外滩浦江夜游船票",
+    "tagline": "在移动视角里看见两岸城市灯光，是夜游上海的经典选择。",
+    "theme": "river",
+    "themeLabel": "River Route",
+    "lat": 31.240182,
+    "lng": 121.490509,
+    "price": 268,
+    "originalPrice": 329,
+    "rating": 4.9,
+    "duration": "2 小时",
+    "tags": ["夜游", "江景", "情侣推荐"],
+    "description": "靠近黄浦江后触发的经典夜游产品，适合在探索地图里提供动线转换与夜间氛围感。",
+    "highlights": [
+      "游船视角串联东方明珠、外滩万国建筑群与陆家嘴天际线。",
+      "适合晚饭后出发，形成顺滑的夜游转化链路。",
+      "产品卡片重点突出“轻松、出片、无需赶路”。"
+    ]
+  },
+  {
+    "id": "yuyuan",
+    "name": "豫园",
+    "title": "豫园 + 城隍庙经典慢游套票",
+    "tagline": "把古典园林、老城厢建筑与本帮小吃一次收进旅程。",
+    "theme": "heritage",
+    "themeLabel": "Heritage Walk",
+    "lat": 31.227241,
+    "lng": 121.492447,
+    "price": 218,
+    "originalPrice": 279,
+    "rating": 4.7,
+    "duration": "半日",
+    "tags": ["园林", "美食", "文化漫游"],
+    "description": "豫园 POI 负责提供与现代天际线相反的文化体验，让 MVP 的内容结构更加完整。",
+    "highlights": [
+      "园林动线搭配城隍庙老字号美食，更适合白天慢游。",
+      "可作为文化线产品，在详情页里承接更多图文内容。",
+      "卡片强调“古典与烟火气并存”的探索收获。"
+    ]
+  },
+  {
+    "id": "tianzifang",
+    "name": "田子坊",
+    "title": "田子坊文艺街区美食探索套餐",
+    "tagline": "巷弄、咖啡、手作与夜间氛围，全都浓缩在这一站。",
+    "theme": "arts",
+    "themeLabel": "Creative Lane",
+    "lat": 31.211112,
+    "lng": 121.466259,
+    "price": 188,
+    "originalPrice": 248,
+    "rating": 4.6,
+    "duration": "3 小时",
+    "tags": ["文艺街区", "咖啡", "手作体验"],
+    "description": "田子坊让探索地图从地标延展到街区体验，适合展示“像素发现 + 生活方式产品”能力。",
+    "highlights": [
+      "适合午后到傍晚的街区漫步与小店打卡。",
+      "MVP 中用来展示更轻松、更生活化的产品卡片语气。",
+      "与豫园形成两种不同风格的城市体验路线。"
+    ]
+  },
+  {
+    "id": "nanjing-road",
+    "name": "南京路",
+    "title": "南京路步行街夜购 + 演出票组合",
+    "tagline": "购物、霓虹、街头氛围与演出体验，适合收尾一整天的上海之旅。",
+    "theme": "retail",
+    "themeLabel": "City Retail",
+    "lat": 31.234333,
+    "lng": 121.475365,
+    "price": 238,
+    "originalPrice": 299,
+    "rating": 4.8,
+    "duration": "4 小时",
+    "tags": ["夜生活", "购物", "演出体验"],
+    "description": "南京路作为高可达性 POI，适合在地图中央提供频繁触发的消费型产品入口。",
+    "highlights": [
+      "整合夜购、街头表演与轻量文化秀场。",
+      "卡片中可强调“说走就走”的即时消费决策。",
+      "为 MVP 提供更具商业转化导向的 POI 样本。"
+    ]
+  }
+]
