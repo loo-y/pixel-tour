@@ -3,7 +3,7 @@ import { MapController } from './map.js';
 import { Player } from './player.js';
 import { createPoiMarkers, getClosestUndiscoveredPoi, loadPois, renderPois } from './pois.js';
 import { UIController } from './ui.js';
-import { clamp, distanceBetweenPoints, ensureStateShape, getQueryParam, getState, saveState } from './utils.js';
+import { clamp, distanceBetweenPoints, ensureStateShape, getNearestRepeatedPosition, getQueryParam, getState, saveState } from './utils.js';
 
 async function init() {
   const scene = document.querySelector('#scene');
@@ -126,7 +126,8 @@ async function init() {
   function maybeDiscover() {
     for (const poi of pois) {
       if (discoveredSet.has(poi.id)) continue;
-      const distance = distanceBetweenPoints(player.position, poi);
+      const worldPoi = getNearestRepeatedPosition(poi, player.position);
+      const distance = distanceBetweenPoints(player.position, worldPoi);
       if (distance <= poi.discoveryRadius) {
         discoveredSet.add(poi.id);
         ui.updateProgress(discoveredSet.size, pois.length, pois, discoveredSet);
@@ -185,6 +186,6 @@ async function init() {
 init().catch((error) => {
   console.error(error);
   const toast = document.querySelector('#toast');
-  toast.textContent = 'Kenney 城市地图加载失败，请刷新页面后重试';
+  toast.textContent = `Kenney 城市地图加载失败：${error.message ?? '请刷新页面后重试'}`;
   toast.style.opacity = '1';
 });

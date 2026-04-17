@@ -22,7 +22,7 @@ export class MapController {
 
     return {
       mode: 'kenney',
-      reason: '已切换为 Kenney RPG Urban Pack 城市地图风格，当前分支使用素材包场景重制。',
+      reason: '已切换为 Kenney RPG Urban Pack 城市地图风格，当前分支使用素材包场景重制，并支持无限平铺巡游。',
     };
   }
 
@@ -40,19 +40,12 @@ export class MapController {
 
   adjustZoom(delta) {
     this.zoom = clamp(this.zoom + delta, 1.2, 2.8);
-    this.syncCenter(this.camera);
   }
 
   syncCenter(position) {
-    const halfWorldWidth = this.width / (2 * this.zoom);
-    const halfWorldHeight = this.height / (2 * this.zoom);
-    const minX = halfWorldWidth >= WORLD_BOUNDS.width / 2 ? WORLD_BOUNDS.width / 2 : halfWorldWidth;
-    const maxX = halfWorldWidth >= WORLD_BOUNDS.width / 2 ? WORLD_BOUNDS.width / 2 : WORLD_BOUNDS.width - halfWorldWidth;
-    const minY = halfWorldHeight >= WORLD_BOUNDS.height / 2 ? WORLD_BOUNDS.height / 2 : halfWorldHeight;
-    const maxY = halfWorldHeight >= WORLD_BOUNDS.height / 2 ? WORLD_BOUNDS.height / 2 : WORLD_BOUNDS.height - halfWorldHeight;
     this.camera = {
-      x: clamp(position.x, minX, maxX),
-      y: clamp(position.y, minY, maxY),
+      x: position.x,
+      y: position.y,
     };
   }
 
@@ -68,8 +61,8 @@ export class MapController {
 
   screenToWorld(point) {
     return {
-      x: clamp((point.x - this.width / 2) / this.zoom + this.camera.x, 0, WORLD_BOUNDS.width),
-      y: clamp((point.y - this.height / 2) / this.zoom + this.camera.y, 0, WORLD_BOUNDS.height),
+      x: (point.x - this.width / 2) / this.zoom + this.camera.x,
+      y: (point.y - this.height / 2) / this.zoom + this.camera.y,
     };
   }
 
@@ -86,14 +79,22 @@ export class MapController {
     if (this.background) {
       ctx.save();
       ctx.imageSmoothingEnabled = false;
-      const topLeft = this.project({ x: 0, y: 0 });
-      ctx.drawImage(
-        this.background,
-        topLeft.x,
-        topLeft.y,
-        WORLD_BOUNDS.width * this.zoom,
-        WORLD_BOUNDS.height * this.zoom,
-      );
+      const tileWidth = WORLD_BOUNDS.width * this.zoom;
+      const tileHeight = WORLD_BOUNDS.height * this.zoom;
+      const rangeX = Math.ceil(this.width / tileWidth / 2) + 2;
+      const rangeY = Math.ceil(this.height / tileHeight / 2) + 2;
+      const centerTileX = Math.floor(this.camera.x / WORLD_BOUNDS.width);
+      const centerTileY = Math.floor(this.camera.y / WORLD_BOUNDS.height);
+
+      for (let tileY = centerTileY - rangeY; tileY <= centerTileY + rangeY; tileY += 1) {
+        for (let tileX = centerTileX - rangeX; tileX <= centerTileX + rangeX; tileX += 1) {
+          const topLeft = this.project({
+            x: tileX * WORLD_BOUNDS.width,
+            y: tileY * WORLD_BOUNDS.height,
+          });
+          ctx.drawImage(this.background, topLeft.x, topLeft.y, tileWidth, tileHeight);
+        }
+      }
       ctx.restore();
     }
 

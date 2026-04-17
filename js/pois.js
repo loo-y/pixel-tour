@@ -1,4 +1,4 @@
-import { createElement, distanceBetweenPoints } from './utils.js';
+import { createElement, distanceBetweenPoints, getNearestRepeatedPosition } from './utils.js';
 
 export async function loadPois() {
   const response = await fetch('./data/shanghai-pois.json');
@@ -31,8 +31,9 @@ export function createPoiMarkers(layer, pois, handleClick) {
 export function renderPois({ pois, markers, adapter, discoveredSet, playerPosition }) {
   pois.forEach((poi) => {
     const marker = markers.get(poi.id);
-    const screenPoint = adapter.project(poi);
-    const distance = distanceBetweenPoints(playerPosition, poi);
+    const worldPoi = getNearestRepeatedPosition(poi, playerPosition);
+    const screenPoint = adapter.project(worldPoi);
+    const distance = distanceBetweenPoints(playerPosition, worldPoi);
     const discovered = discoveredSet.has(poi.id);
     const nearby = !discovered && distance <= poi.discoveryRadius * 1.5;
 
@@ -49,7 +50,8 @@ export function getClosestUndiscoveredPoi(pois, playerPosition, discoveredSet) {
 
   for (const poi of pois) {
     if (discoveredSet.has(poi.id)) continue;
-    const distance = distanceBetweenPoints(playerPosition, poi);
+    const worldPoi = getNearestRepeatedPosition(poi, playerPosition);
+    const distance = distanceBetweenPoints(playerPosition, worldPoi);
     if (!closest || distance < closest.distance) {
       closest = { poi, distance };
     }

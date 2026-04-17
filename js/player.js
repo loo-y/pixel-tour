@@ -1,4 +1,4 @@
-import { clamp, DEFAULT_PLAYER_POSITION, WORLD_BOUNDS, loadImage } from './utils.js';
+import { DEFAULT_PLAYER_POSITION, loadImage } from './utils.js';
 
 const FRAME_MAP = {
   down: ['0024', '0051'],
@@ -63,8 +63,8 @@ export class Player {
     if (this.isMoving) {
       velocity.x /= magnitude;
       velocity.y /= magnitude;
-      this.position.x = clamp(this.position.x + velocity.x * this.speed * dt, 18, WORLD_BOUNDS.width - 18);
-      this.position.y = clamp(this.position.y + velocity.y * this.speed * dt, 18, WORLD_BOUNDS.height - 18);
+      this.position.x += velocity.x * this.speed * dt;
+      this.position.y += velocity.y * this.speed * dt;
 
       if (Math.abs(velocity.x) > Math.abs(velocity.y)) {
         this.direction = velocity.x > 0 ? 'right' : 'left';

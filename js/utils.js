@@ -19,6 +19,18 @@ export function distanceBetweenPoints(a, b) {
   return Math.hypot((b.x ?? 0) - (a.x ?? 0), (b.y ?? 0) - (a.y ?? 0));
 }
 
+export function wrapDelta(value, size) {
+  return value - Math.round(value / size) * size;
+}
+
+export function getNearestRepeatedPosition(point, reference) {
+  return {
+    ...point,
+    x: point.x + Math.round(((reference?.x ?? point.x) - point.x) / WORLD_BOUNDS.width) * WORLD_BOUNDS.width,
+    y: point.y + Math.round(((reference?.y ?? point.y) - point.y) / WORLD_BOUNDS.height) * WORLD_BOUNDS.height,
+  };
+}
+
 export function formatPrice(value) {
   return new Intl.NumberFormat('zh-CN', {
     style: 'currency',
